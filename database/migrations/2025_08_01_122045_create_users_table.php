@@ -13,7 +13,13 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+
+            $table->string('username', 100)->nullable();
+            $table->string('password', 200)->nullable();
+            $table->boolean('active')->default(true);
+
+            $table->timestamps(); // cria as colunas create_at e o update_at
+            $table->softDeletes(); // cria a coluna deleted_at
         });
     }
 
