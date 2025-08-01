@@ -43,7 +43,7 @@ Route::get('/mysql_test_two_databases', function () {
 
 Route::get('/mysql_test_dynamic_connection', function () {
     try {
-        Config::set('database.connections.mysql', [
+        Config::set('database.connections.teste', [
             'driver' => 'mysql',
             'url' => '',
             'host' => 'localhost',
@@ -64,7 +64,7 @@ Route::get('/mysql_test_dynamic_connection', function () {
             ]) : [],
         ]);
 
-        DB::connection('mysql')->getPdo();
+        DB::connection('teste')->getPdo();
         echo 'Ligação OK!';
     } catch (\Exception $e) {
 
